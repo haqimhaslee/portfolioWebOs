@@ -4,19 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>PortfoliOS - Interactive Resume</title>
+    <title>QLOS - Haqim Haslee</title>
+    <link rel="icon" type="image/png" href="assets/images/me.png">
+
+    <!-- Tailwind CSS with Dark Mode Class Support -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        os: {
+                            blue: '#007aff',
+                            pink: '#f43f5e'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Fira+Code&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
         rel="stylesheet">
+
+    <!-- External Music Library Data -->
+    <script src="assets/js/musicdata.js"></script>
 
     <style>
         :root {
-            --os-bg: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
-            /* Default Abstract MacOS-like bg */
-            --glass-bg: rgba(255, 255, 255, 0.6);
-            --glass-border: rgba(255, 255, 255, 0.3);
+            --os-bg: url('assets/images/wallpapers/abstract-flow.jpg');
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.45);
             --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            --topbar-bg: rgba(255, 255, 255, 0.65);
+            --topbar-border: rgba(255, 255, 255, 0.35);
+            --topbar-text: #1f2937;
+            --dock-bg: rgba(255, 255, 255, 0.6);
+            --dock-border: rgba(255, 255, 255, 0.4);
+            --accent-color: #2563eb;
+        }
+
+        html.dark {
+            --glass-bg: rgba(24, 24, 27, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+            --topbar-bg: rgba(18, 18, 20, 0.75);
+            --topbar-border: rgba(255, 255, 255, 0.1);
+            --topbar-text: #f3f4f6;
+            --dock-bg: rgba(24, 24, 27, 0.7);
+            --dock-border: rgba(255, 255, 255, 0.15);
         }
 
         body {
@@ -24,10 +62,10 @@
             background-image: var(--os-bg);
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
             overflow: hidden;
-            /* Prevent scrolling on the desktop itself */
             user-select: none;
-            /* Prevent text selection while dragging */
+            transition: background-image 0.5s ease-in-out;
         }
 
         /* Glassmorphism utility classes */
@@ -40,20 +78,38 @@
         }
 
         .glass-dark {
-            background: rgba(30, 30, 30, 0.7);
+            background: rgba(24, 24, 27, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #f3f4f6;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        #top-bar {
+            background: var(--topbar-bg);
+            border-bottom: 1px solid var(--topbar-border);
+            color: var(--topbar-text);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: white;
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        #dock-container {
+            background: var(--dock-bg);
+            border: 1px solid var(--dock-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: background 0.3s ease, border-color 0.3s ease;
         }
 
         /* Window animations */
         .window-open {
-            animation: windowOpen 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            animation: windowOpen 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
         .window-close {
-            animation: windowClose 0.2s ease-in forwards;
+            animation: windowClose 0.18s ease-in forwards;
         }
 
         @keyframes windowOpen {
@@ -82,8 +138,8 @@
 
         /* Custom Scrollbar for windows */
         .os-scrollbar::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
         }
 
         .os-scrollbar::-webkit-scrollbar-track {
@@ -91,12 +147,12 @@
         }
 
         .os-scrollbar::-webkit-scrollbar-thumb {
-            background: rgba(156, 163, 175, 0.5);
-            border-radius: 10px;
+            background: rgba(156, 163, 175, 0.45);
+            border-radius: 9999px;
         }
 
         .os-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: rgba(107, 114, 128, 0.8);
+            background: rgba(107, 114, 128, 0.75);
         }
 
         /* Terminal font */
@@ -107,32 +163,112 @@
         /* Desktop Icon Grid */
         .desktop-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-            gap: 1rem;
-            padding: 1rem;
+            grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+            gap: 1.25rem;
+            padding: 1.25rem;
             align-content: start;
+        }
+
+        /* Music Visualizer Equalizer Bar Animations */
+        @keyframes eqBounce {
+
+            0%,
+            100% {
+                height: 4px;
+            }
+
+            50% {
+                height: 22px;
+            }
+        }
+
+        .eq-animating .eq-bar:nth-child(1) {
+            animation: eqBounce 0.8s ease-in-out infinite 0.1s;
+        }
+
+        .eq-animating .eq-bar:nth-child(2) {
+            animation: eqBounce 0.65s ease-in-out infinite 0.3s;
+        }
+
+        .eq-animating .eq-bar:nth-child(3) {
+            animation: eqBounce 0.9s ease-in-out infinite 0.0s;
+        }
+
+        .eq-animating .eq-bar:nth-child(4) {
+            animation: eqBounce 0.6s ease-in-out infinite 0.4s;
+        }
+
+        .eq-animating .eq-bar:nth-child(5) {
+            animation: eqBounce 0.85s ease-in-out infinite 0.2s;
+        }
+
+        .eq-animating .eq-bar:nth-child(6) {
+            animation: eqBounce 0.75s ease-in-out infinite 0.5s;
+        }
+
+        /* Vinyl Spin Animation */
+        @keyframes vinylRotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .vinyl-spinning {
+            animation: vinylRotate 16s linear infinite;
+        }
+
+        /* Range Slider Styling */
+        input[type="range"] {
+            accent-color: #f43f5e;
         }
     </style>
 </head>
 
-<body class="h-screen w-screen flex flex-col relative text-gray-800">
+<body class="h-screen w-screen flex flex-col relative text-gray-800 transition-colors duration-300">
 
     <!-- Top Menu Bar (MacOS style) -->
-    <div
-        class="glass w-full h-8 flex items-center justify-between px-4 text-sm font-medium z-50 rounded-none border-t-0 border-l-0 border-r-0">
-        <div class="flex items-center space-x-4">
-            <i class="ph-fill ph-apple-logo text-lg cursor-pointer hover:text-blue-500 transition-colors"></i>
-            <span class="cursor-pointer hover:bg-white/30 px-2 rounded font-bold">PortfoliOS</span>
-            <span class="hidden sm:inline cursor-pointer hover:bg-white/30 px-2 rounded">File</span>
-            <span class="hidden sm:inline cursor-pointer hover:bg-white/30 px-2 rounded">Edit</span>
-            <span class="hidden sm:inline cursor-pointer hover:bg-white/30 px-2 rounded">View</span>
-            <span class="hidden sm:inline cursor-pointer hover:bg-white/30 px-2 rounded">Go</span>
+    <div id="top-bar"
+        class="w-full h-8 flex items-center justify-between px-4 text-xs font-medium z-50 rounded-none border-t-0 border-l-0 border-r-0 select-none">
+        <div class="flex items-center space-x-3.5">
+            <img src="assets/icons/icon-512.png" alt="OS Logo"
+                class="w-4 h-4 rounded-full shadow border border-black/20">
+            <span
+                class="cursor-pointer hover:bg-black/10 dark:hover:bg-white/20 px-2 py-0.5 rounded font-bold">QLOS</span>
+            <span
+                class="hidden sm:inline cursor-pointer hover:bg-black/10 dark:hover:bg-white/20 px-2 py-0.5 rounded text-gray-600 dark:text-gray-300">File</span>
+            <span
+                class="hidden sm:inline cursor-pointer hover:bg-black/10 dark:hover:bg-white/20 px-2 py-0.5 rounded text-gray-600 dark:text-gray-300">Edit</span>
+            <span
+                class="hidden sm:inline cursor-pointer hover:bg-black/10 dark:hover:bg-white/20 px-2 py-0.5 rounded text-gray-600 dark:text-gray-300">View</span>
+            <span
+                class="hidden sm:inline cursor-pointer hover:bg-black/10 dark:hover:bg-white/20 px-2 py-0.5 rounded text-gray-600 dark:text-gray-300">Window</span>
         </div>
-        <div class="flex items-center space-x-4">
-            <i class="ph ph-wifi-high cursor-pointer hover:text-blue-500"></i>
-            <i class="ph ph-battery-full cursor-pointer hover:text-blue-500"></i>
-            <i class="ph ph-magnifying-glass cursor-pointer hover:text-blue-500"></i>
-            <span id="clock" class="cursor-pointer hover:bg-white/30 px-2 rounded">--:--</span>
+
+        <div class="flex items-center space-x-3">
+            <!-- Menubar Music Playing Pill (Shown when music plays) -->
+            <div id="topbar-music-pill" onclick="os.openApp('musics')"
+                class="hidden items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-600 dark:text-rose-400 text-[11px] font-semibold cursor-pointer hover:bg-rose-500/30 transition-all border border-rose-500/30">
+                <i class="ph ph-music-notes text-sm animate-pulse"></i>
+                <span id="topbar-music-title" class="truncate max-w-[130px]">Playing</span>
+            </div>
+
+            <!-- Quick Theme Switcher in Menu Bar -->
+            <button onclick="os.toggleTheme()"
+                class="cursor-pointer hover:bg-black/10 dark:hover:bg-white/20 p-1 rounded-full text-sm transition-colors"
+                title="Toggle Theme (Light / Dark)">
+                <i id="topbar-theme-icon" class="ph ph-moon"></i>
+            </button>
+
+            <i class="ph ph-wifi-high text-sm cursor-pointer hover:text-blue-500"></i>
+            <i class="ph ph-battery-full text-sm cursor-pointer hover:text-blue-500"></i>
+            <i class="ph ph-magnifying-glass text-sm cursor-pointer hover:text-blue-500"
+                onclick="os.openApp('settings')"></i>
+            <span id="clock"
+                class="cursor-pointer hover:bg-black/10 dark:hover:bg-white/20 px-1.5 py-0.5 rounded font-medium">--:--</span>
         </div>
     </div>
 
@@ -141,26 +277,48 @@
         <!-- Desktop Icons (Click to open apps) -->
         <div class="desktop-icon flex flex-col items-center cursor-pointer group" onclick="os.openApp('about')">
             <div
-                class="w-12 h-12 bg-blue-500 rounded-xl shadow-lg flex items-center justify-center text-white mb-1 group-hover:scale-105 transition-transform">
+                class="w-12 h-12 bg-blue-500 rounded-2xl shadow-lg flex items-center justify-center text-white mb-1 group-hover:scale-105 transition-transform">
                 <i class="ph ph-user text-2xl"></i>
             </div>
-            <span class="text-white text-xs font-medium text-center bg-black/30 px-1 rounded shadow-sm">About Me</span>
+            <span
+                class="text-white text-xs font-medium text-center bg-black/40 backdrop-blur-sm px-1.5 py-0.5 rounded shadow-sm">About
+                Me</span>
         </div>
 
         <div class="desktop-icon flex flex-col items-center cursor-pointer group" onclick="os.openApp('projects')">
             <div
-                class="w-12 h-12 bg-yellow-400 rounded-xl shadow-lg flex items-center justify-center text-yellow-900 mb-1 group-hover:scale-105 transition-transform">
+                class="w-12 h-12 bg-yellow-400 rounded-2xl shadow-lg flex items-center justify-center text-yellow-950 mb-1 group-hover:scale-105 transition-transform">
                 <i class="ph ph-folder text-2xl"></i>
             </div>
-            <span class="text-white text-xs font-medium text-center bg-black/30 px-1 rounded shadow-sm">Projects</span>
+            <span
+                class="text-white text-xs font-medium text-center bg-black/40 backdrop-blur-sm px-1.5 py-0.5 rounded shadow-sm">Projects</span>
         </div>
 
         <div class="desktop-icon flex flex-col items-center cursor-pointer group" onclick="os.openApp('terminal')">
             <div
-                class="w-12 h-12 bg-gray-800 rounded-xl shadow-lg flex items-center justify-center text-green-400 mb-1 group-hover:scale-105 transition-transform">
+                class="w-12 h-12 bg-gray-900 rounded-2xl shadow-lg flex items-center justify-center text-green-400 mb-1 group-hover:scale-105 transition-transform border border-white/10">
                 <i class="ph ph-terminal-window text-2xl"></i>
             </div>
-            <span class="text-white text-xs font-medium text-center bg-black/30 px-1 rounded shadow-sm">Terminal</span>
+            <span
+                class="text-white text-xs font-medium text-center bg-black/40 backdrop-blur-sm px-1.5 py-0.5 rounded shadow-sm">Terminal</span>
+        </div>
+
+        <div class="desktop-icon flex flex-col items-center cursor-pointer group" onclick="os.openApp('musics')">
+            <div
+                class="w-12 h-12 bg-gradient-to-tr from-rose-500 via-pink-500 to-rose-600 rounded-2xl shadow-lg flex items-center justify-center text-white mb-1 group-hover:scale-105 transition-transform shadow-rose-500/25">
+                <i class="ph ph-music-notes text-2xl"></i>
+            </div>
+            <span
+                class="text-white text-xs font-medium text-center bg-black/40 backdrop-blur-sm px-1.5 py-0.5 rounded shadow-sm">Musics</span>
+        </div>
+
+        <div class="desktop-icon flex flex-col items-center cursor-pointer group" onclick="os.openApp('settings')">
+            <div
+                class="w-12 h-12 bg-gradient-to-tr from-slate-700 via-slate-800 to-zinc-900 rounded-2xl shadow-lg flex items-center justify-center text-slate-100 mb-1 group-hover:scale-105 transition-transform border border-white/10">
+                <i class="ph ph-gear-six text-2xl"></i>
+            </div>
+            <span
+                class="text-white text-xs font-medium text-center bg-black/40 backdrop-blur-sm px-1.5 py-0.5 rounded shadow-sm">Settings</span>
         </div>
 
         <!-- Container where actual windows will be injected -->
@@ -168,37 +326,36 @@
     </div>
 
     <!-- Bottom Dock -->
-    <div class="w-full flex justify-center pb-2 absolute bottom-0 z-50 pointer-events-none">
-        <div class="glass px-3 py-2 rounded-2xl flex items-center space-x-2 pointer-events-auto" id="dock-container">
+    <div class="w-full flex justify-center pb-2.5 absolute bottom-0 z-50 pointer-events-none">
+        <div class="glass px-3 py-2 rounded-2xl flex items-center space-x-2.5 pointer-events-auto" id="dock-container">
             <!-- Dock items generated by JS -->
         </div>
     </div>
 
     <script>
         // --- App Content Definitions ---
-        // We define the HTML content for each app here to keep the main structure clean.
 
         const contentAbout = `
             <div class="p-6 h-full flex flex-col items-center text-center">
-                <img src="https://placehold.co/150x150/4F46E5/ffffff?text=ME" alt="Profile" class="w-32 h-32 rounded-full shadow-lg border-4 border-white mb-4">
-                <h1 class="text-3xl font-bold mb-1">Alex Developer</h1>
-                <h2 class="text-gray-500 mb-4">Full Stack Engineer & UI Enthusiast</h2>
+                <img src="assets/images/me.png" alt="Profile" class="w-32 h-32 rounded-full shadow-lg border-4 border-white dark:border-zinc-700 mb-4 object-cover">
+                <h1 class="text-3xl font-bold mb-1">Haqim Haslee</h1>
+                <h2 class="text-blue-600 dark:text-blue-400 font-medium mb-4">Full Stack & Flutter Developer | SWE</h2>
                 
-                <div class="bg-white/50 p-4 rounded-xl shadow-inner w-full max-w-md text-left text-sm mb-4">
-                    <p class="mb-2"><strong>Location:</strong> Cyberspace</p>
-                    <p class="mb-2"><strong>Experience:</strong> 5+ Years</p>
-                    <p><strong>Status:</strong> Open to new opportunities</p>
+                <div class="bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 p-4 rounded-xl shadow-inner w-full max-w-md text-left text-sm mb-4">
+                    <p class="mb-2"><strong>Location:</strong> Malaysia</p>
+                    <p class="mb-2"><strong>Experience:</strong> 3.5+ Years</p>
+                    <p><strong>Status:</strong> Keep learning 📝🧑‍💻</p>
                 </div>
 
-                <p class="text-gray-700 leading-relaxed mb-6 max-w-md">
+                <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 max-w-md">
                     I build pixel-perfect, engaging, and accessible digital experiences. I love creating applications that not only work well under the hood but feel great to use.
                 </p>
 
                 <div class="flex space-x-4">
-                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition-colors flex items-center">
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow transition-colors flex items-center font-medium">
                         <i class="ph ph-download-simple mr-2"></i> Resume
                     </button>
-                    <button class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded-lg shadow transition-colors flex items-center" onclick="os.openApp('contact')">
+                    <button class="bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded-lg shadow transition-colors flex items-center font-medium" onclick="os.openApp('contact')">
                         <i class="ph ph-envelope-simple mr-2"></i> Contact
                     </button>
                 </div>
@@ -207,18 +364,18 @@
 
         const contentProjects = `
             <div class="p-4 h-full">
-                <div class="flex items-center space-x-2 mb-4 text-gray-500 text-sm border-b pb-2">
-                    <i class="ph ph-caret-left cursor-pointer hover:text-black"></i>
-                    <i class="ph ph-caret-right cursor-pointer hover:text-black"></i>
-                    <span class="bg-gray-200 px-2 py-1 rounded text-gray-700 w-full flex items-center">
-                        <i class="ph ph-folder mr-2"></i> /Users/alex/Projects
+                <div class="flex items-center space-x-2 mb-4 text-gray-500 dark:text-gray-400 text-sm border-b border-gray-200 dark:border-zinc-800 pb-2">
+                    <i class="ph ph-caret-left cursor-pointer hover:text-black dark:hover:text-white"></i>
+                    <i class="ph ph-caret-right cursor-pointer hover:text-black dark:hover:text-white"></i>
+                    <span class="bg-gray-200 dark:bg-zinc-800 px-2 py-1 rounded text-gray-700 dark:text-gray-300 w-full flex items-center">
+                        <i class="ph ph-folder mr-2"></i> /Users/haqim/Projects
                     </span>
                 </div>
                 
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
                     <!-- Project 1 -->
-                    <div class="flex flex-col items-center cursor-pointer group p-2 hover:bg-blue-50 rounded-lg transition-colors" onclick="alert('In a full version, this would open project details!')">
-                        <div class="w-20 h-20 bg-indigo-100 rounded-lg shadow-sm flex items-center justify-center text-indigo-500 mb-2 border border-indigo-200 group-hover:shadow-md">
+                    <div class="flex flex-col items-center cursor-pointer group p-2 hover:bg-blue-50 dark:hover:bg-white/5 rounded-lg transition-colors">
+                        <div class="w-20 h-20 bg-indigo-100 dark:bg-indigo-950/60 rounded-lg shadow-sm flex items-center justify-center text-indigo-500 dark:text-indigo-400 mb-2 border border-indigo-200 dark:border-indigo-800 group-hover:shadow-md">
                             <i class="ph ph-shopping-cart text-3xl"></i>
                         </div>
                         <span class="text-sm font-medium text-center">E-Commerce</span>
@@ -226,8 +383,8 @@
                     </div>
 
                     <!-- Project 2 -->
-                    <div class="flex flex-col items-center cursor-pointer group p-2 hover:bg-blue-50 rounded-lg transition-colors">
-                        <div class="w-20 h-20 bg-emerald-100 rounded-lg shadow-sm flex items-center justify-center text-emerald-500 mb-2 border border-emerald-200 group-hover:shadow-md">
+                    <div class="flex flex-col items-center cursor-pointer group p-2 hover:bg-blue-50 dark:hover:bg-white/5 rounded-lg transition-colors">
+                        <div class="w-20 h-20 bg-emerald-100 dark:bg-emerald-950/60 rounded-lg shadow-sm flex items-center justify-center text-emerald-500 dark:text-emerald-400 mb-2 border border-emerald-200 dark:border-emerald-800 group-hover:shadow-md">
                             <i class="ph ph-chart-line-up text-3xl"></i>
                         </div>
                         <span class="text-sm font-medium text-center">Analytics Dashboard</span>
@@ -235,8 +392,8 @@
                     </div>
 
                     <!-- Project 3 -->
-                    <div class="flex flex-col items-center cursor-pointer group p-2 hover:bg-blue-50 rounded-lg transition-colors">
-                        <div class="w-20 h-20 bg-rose-100 rounded-lg shadow-sm flex items-center justify-center text-rose-500 mb-2 border border-rose-200 group-hover:shadow-md">
+                    <div class="flex flex-col items-center cursor-pointer group p-2 hover:bg-blue-50 dark:hover:bg-white/5 rounded-lg transition-colors">
+                        <div class="w-20 h-20 bg-rose-100 dark:bg-rose-950/60 rounded-lg shadow-sm flex items-center justify-center text-rose-500 dark:text-rose-400 mb-2 border border-rose-200 dark:border-rose-800 group-hover:shadow-md">
                             <i class="ph ph-game-controller text-3xl"></i>
                         </div>
                         <span class="text-sm font-medium text-center">Web Game</span>
@@ -247,27 +404,28 @@
         `;
 
         const contentTerminal = `
-            <div class="p-4 h-full font-mono text-sm">
+            <div class="p-4 h-full font-mono text-sm bg-black/80 text-gray-200">
                 <div class="text-green-400 mb-2">Last login: <span id="term-date"></span> on ttys000</div>
-                <div class="text-green-400 mb-4">PortfoliOS v1.0.0 (Custom Build)</div>
+                <div class="text-green-400 mb-4">QLOS v1.2.0 (public_build)</div>
                 
                 <div id="term-output" class="mb-2 space-y-1">
-                    <div><span class="text-blue-400">guest@portfolio</span>:<span class="text-purple-400">~</span>$ cat skills.txt</div>
+                    <div><span class="text-blue-400">haqimhaslee@qlos</span>:<span class="text-purple-400">~</span>$ cat skills.txt</div>
                     <div class="text-gray-300 pl-2">
                         > Frontend: HTML, CSS, JavaScript, React, Vue, Tailwind<br>
+                        > Mobile: Flutter, Dart, iOS & Android Deployment<br>
                         > Backend: Node.js, Python, PostgreSQL, MongoDB<br>
                         > Tools: Git, Docker, Figma, AWS
                     </div>
-                    <div class="mt-2"><span class="text-blue-400">guest@portfolio</span>:<span class="text-purple-400">~</span>$ ./fetch_contact.sh</div>
+                    <div class="mt-2"><span class="text-blue-400">haqimhaslee@qlos</span>:<span class="text-purple-400">~</span>$ ./fetch_contact.sh</div>
                     <div class="text-yellow-300 pl-2">
-                        Email: hello@example.com<br>
-                        GitHub: github.com/alexdev<br>
-                        LinkedIn: linkedin.com/in/alexdev
+                        Email: haqimhaslee@qimlab.com.my<br>
+                        GitHub: github.com/haqimhaslee<br>
+                        LinkedIn: linkedin.com/in/haqimhaslee
                     </div>
                 </div>
                 
                 <div class="flex items-center">
-                    <span class="text-blue-400">guest@portfolio</span>:<span class="text-purple-400">~</span>$ 
+                    <span class="text-blue-400">haqimhaslee@qlos</span>:<span class="text-purple-400">~</span>$ 
                     <span class="ml-2 w-2 h-4 bg-gray-300 animate-pulse inline-block"></span>
                 </div>
             </div>
@@ -275,29 +433,164 @@
 
         // --- Core OS Logic ---
         const os = {
+            theme: 'light',
+            wallpaper: 'assets/images/wallpapers/abstract-flow.jpg',
+            activeSettingsTab: 'appearance',
+
+            // Available Wallpapers in assets/images/wallpapers
+            wallpapers: [
+                {
+                    id: 'abstract-flow',
+                    title: 'Abstract Waves',
+                    category: 'macOS Modern',
+                    file: 'assets/images/wallpapers/abstract-flow.jpg'
+                },
+                {
+                    id: 'dark-mountain',
+                    title: 'Dark Mountain Fog',
+                    category: 'Moody Landscape',
+                    file: 'assets/images/wallpapers/dark-mountain.jpg'
+                },
+                {
+                    id: 'neon-cyber',
+                    title: 'Neon Cyberpunk',
+                    category: 'Futuristic Night',
+                    file: 'assets/images/wallpapers/neon-cyber.jpg'
+                },
+                {
+                    id: 'minimal-dune',
+                    title: 'Minimal Sand Dune',
+                    category: 'Serene Warm',
+                    file: 'assets/images/wallpapers/minimal-dune.jpg'
+                },
+                {
+                    id: 'cosmic-nebula',
+                    title: 'Cosmic Deep Space',
+                    category: 'Galactic Sci-Fi',
+                    file: 'assets/images/wallpapers/cosmic-nebula.jpg'
+                }
+            ],
+
             apps: {
-                'about': { id: 'about', title: 'System Settings - About', icon: 'ph-user', color: 'bg-blue-500', width: 600, height: 450, content: contentAbout, isDark: false },
+                'about': { id: 'about', title: 'About - Haqim Haslee', icon: 'ph-user', color: 'bg-blue-500', width: 600, height: 460, content: contentAbout, isDark: false },
                 'projects': { id: 'projects', title: 'Finder - Projects', icon: 'ph-folder', color: 'bg-yellow-400', width: 700, height: 500, content: contentProjects, isDark: false },
-                'terminal': { id: 'terminal', title: 'Terminal - guest@portfolio', icon: 'ph-terminal-window', color: 'bg-gray-800', width: 550, height: 400, content: contentTerminal, isDark: true },
-                'contact': { id: 'contact', title: 'Mail - Contact Me', icon: 'ph-envelope', color: 'bg-red-500', width: 400, height: 300, content: '<div class="p-6 text-center"><h3>Send me an email!</h3><p class="text-gray-500">hello@example.com</p></div>', isDark: false }
+                'terminal': { id: 'terminal', title: 'Terminal - haqimhaslee@qlos', icon: 'ph-terminal-window', color: 'bg-gray-900', width: 560, height: 410, content: contentTerminal, isDark: true, isAlwaysDark: true },
+                'musics': { id: 'musics', title: 'Music Player - Library', icon: 'ph-music-notes', color: 'bg-gradient-to-tr from-rose-500 to-pink-500', width: 780, height: 520, isDark: true, getContent: () => os.getMusicsHTML() },
+                'settings': { id: 'settings', title: 'System Settings', icon: 'ph-gear-six', color: 'bg-gradient-to-tr from-slate-700 to-zinc-900', width: 720, height: 490, isDark: false, getContent: () => os.getSettingsHTML() },
+                'contact': { id: 'contact', title: 'Mail - Contact Me', icon: 'ph-envelope', color: 'bg-red-500', width: 420, height: 320, content: '<div class="p-6 text-center"><div class="w-12 h-12 bg-red-100 text-red-600 rounded-full flex items-center justify-center mx-auto mb-3"><i class="ph ph-envelope-simple text-2xl"></i></div><h3 class="font-bold text-lg mb-1">Get in Touch</h3><p class="text-sm text-gray-500 mb-4">Let\'s discuss your next project!</p><a href="mailto:haqimhaslee@qimlab.com.my" class="inline-block bg-blue-600 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-blue-700 transition">Send Email (haqimhaslee@qimlab.com.my)</a></div>', isDark: false }
             },
-            openWindows: {}, // Stores state of open windows
+
+            openWindows: {},
             zIndexCounter: 100,
 
             init: function () {
+                // Load Theme from storage or system preference
+                const savedTheme = localStorage.getItem('qlos_theme');
+                if (savedTheme) {
+                    this.theme = savedTheme;
+                } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    this.theme = 'dark';
+                }
+                this.applyTheme(this.theme);
+
+                // Load Wallpaper from storage
+                const savedWallpaper = localStorage.getItem('qlos_wallpaper');
+                if (savedWallpaper) {
+                    this.wallpaper = savedWallpaper;
+                }
+                this.applyWallpaper(this.wallpaper);
+
+                // Initialize Clock
                 this.updateClock();
                 setInterval(() => this.updateClock(), 60000);
+
+                // Render Dock
                 this.renderDock();
 
-                // Set terminal date dynamically
-                const now = new Date();
-                const dateStr = now.toDateString() + ' ' + now.toLocaleTimeString();
-                // We'll update the string directly in the template definition above before it renders
+                // Initialize Music Player subsystem
+                this.musicPlayer.init();
             },
 
+            // --- Theme Management ---
+            setTheme: function (themeName) {
+                this.theme = themeName;
+                localStorage.setItem('qlos_theme', themeName);
+                this.applyTheme(themeName);
+                this.syncSettingsUI();
+            },
+
+            toggleTheme: function () {
+                const newTheme = this.theme === 'dark' ? 'light' : 'dark';
+                this.setTheme(newTheme);
+            },
+
+            applyTheme: function (themeName) {
+                const htmlEl = document.documentElement;
+                const bodyEl = document.body;
+                const topbarIcon = document.getElementById('topbar-theme-icon');
+
+                if (themeName === 'dark') {
+                    htmlEl.classList.add('dark');
+                    bodyEl.classList.add('dark');
+                    if (topbarIcon) {
+                        topbarIcon.className = 'ph ph-sun text-amber-400';
+                    }
+                } else {
+                    htmlEl.classList.remove('dark');
+                    bodyEl.classList.remove('dark');
+                    if (topbarIcon) {
+                        topbarIcon.className = 'ph ph-moon text-gray-700';
+                    }
+                }
+
+                // Update styling of all currently open non-always-dark windows
+                Object.keys(this.openWindows).forEach(appId => {
+                    const winEl = document.getElementById(`window-${appId}`);
+                    const app = this.apps[appId];
+                    if (winEl && !app.isAlwaysDark) {
+                        const headerEl = winEl.querySelector('.window-header-bar');
+                        if (themeName === 'dark') {
+                            winEl.className = winEl.className.replace('glass bg-white/95 text-gray-800', 'glass-dark text-white');
+                            if (headerEl) {
+                                headerEl.className = 'h-10 flex items-center justify-between px-3 select-none cursor-move border-b border-gray-800 bg-zinc-950/70 text-gray-300 window-header-bar';
+                            }
+                        } else {
+                            winEl.className = winEl.className.replace('glass-dark text-white', 'glass bg-white/95 text-gray-800');
+                            if (headerEl) {
+                                headerEl.className = 'h-10 flex items-center justify-between px-3 select-none cursor-move border-b border-gray-200 bg-white/60 text-gray-700 window-header-bar';
+                            }
+                        }
+                    }
+                });
+            },
+
+            // --- Wallpaper Management ---
+            setWallpaper: function (wallpaperPath) {
+                this.wallpaper = wallpaperPath;
+                localStorage.setItem('qlos_wallpaper', wallpaperPath);
+                this.applyWallpaper(wallpaperPath);
+                this.syncSettingsUI();
+            },
+
+            applyWallpaper: function (wallpaperPath) {
+                document.documentElement.style.setProperty('--os-bg', `url('${wallpaperPath}')`);
+                document.body.style.backgroundImage = `url('${wallpaperPath}')`;
+            },
+
+            setCustomWallpaper: function () {
+                const input = document.getElementById('custom-wallpaper-input');
+                if (input && input.value.trim()) {
+                    this.setWallpaper(input.value.trim());
+                }
+            },
+
+            resetWallpaper: function () {
+                this.setWallpaper('assets/images/wallpapers/abstract-flow.jpg');
+            },
+
+            // --- Window Management ---
             openApp: function (appId) {
                 if (this.openWindows[appId]) {
-                    // App already open, bring to front or unminimize
                     this.bringToFront(appId);
                     const winEl = document.getElementById(`window-${appId}`);
                     if (winEl.classList.contains('hidden')) {
@@ -311,15 +604,21 @@
                 const app = this.apps[appId];
                 if (!app) return;
 
-                // Calculate random starting position slightly offset from center
                 const startX = Math.max(10, (window.innerWidth - app.width) / 2 + (Math.random() * 40 - 20));
                 const startY = Math.max(40, (window.innerHeight - app.height) / 2 + (Math.random() * 40 - 20));
 
                 this.zIndexCounter++;
-                this.openWindows[appId] = { id: appId, zIndex: this.zIndexCounter, minimized: false };
+                this.openWindows[appId] = { id: appId, zIndex: this.zIndexCounter, minimized: false, isMaximized: false };
 
                 this.createWindowElement(app, startX, startY);
-                this.renderDock(); // Re-render to show active indicator
+                this.renderDock();
+
+                // Specific App Hooks
+                if (appId === 'musics') {
+                    this.musicPlayer.bindUI();
+                } else if (appId === 'settings') {
+                    this.syncSettingsUI();
+                }
             },
 
             closeApp: function (appId) {
@@ -328,20 +627,17 @@
                     winEl.classList.remove('window-open');
                     winEl.classList.add('window-close');
 
-                    // Wait for animation to finish before removing
                     setTimeout(() => {
                         winEl.remove();
                         delete this.openWindows[appId];
                         this.renderDock();
-                    }, 200);
+                    }, 180);
                 }
             },
 
             minimizeApp: function (appId) {
                 const winEl = document.getElementById(`window-${appId}`);
                 if (winEl) {
-                    // Simple minimization: hide the window.
-                    // A real OS would animate to the dock.
                     winEl.classList.remove('window-open');
                     winEl.classList.add('window-close');
                     setTimeout(() => {
@@ -349,7 +645,35 @@
                         winEl.classList.remove('window-close');
                         this.openWindows[appId].minimized = true;
                         this.updateDockIndicator();
-                    }, 200);
+                    }, 180);
+                }
+            },
+
+            toggleMaximize: function (appId) {
+                const winEl = document.getElementById(`window-${appId}`);
+                const winState = this.openWindows[appId];
+                if (!winEl || !winState) return;
+
+                if (winState.isMaximized) {
+                    // Restore
+                    winEl.style.width = winState.prevWidth;
+                    winEl.style.height = winState.prevHeight;
+                    winEl.style.left = winState.prevLeft;
+                    winEl.style.top = winState.prevTop;
+                    winState.isMaximized = false;
+                } else {
+                    // Save current bounds
+                    winState.prevWidth = winEl.style.width;
+                    winState.prevHeight = winEl.style.height;
+                    winState.prevLeft = winEl.style.left;
+                    winState.prevTop = winEl.style.top;
+
+                    // Maximize (leaving space for top menu bar and bottom dock)
+                    winEl.style.width = '100%';
+                    winEl.style.height = 'calc(100% - 32px - 64px)';
+                    winEl.style.left = '0px';
+                    winEl.style.top = '32px';
+                    winState.isMaximized = true;
                 }
             },
 
@@ -367,16 +691,17 @@
                 const win = document.createElement('div');
 
                 win.id = `window-${app.id}`;
-                // Apply different base class if it's dark mode (like terminal)
-                const baseStyle = app.isDark ? 'glass-dark' : 'glass bg-white/90';
 
-                win.className = `absolute rounded-xl shadow-2xl flex flex-col overflow-hidden window-open pointer-events-auto ${baseStyle}`;
+                // Determine Dark Mode styling
+                const isWindowDark = app.isAlwaysDark || (app.id === 'musics') || (this.theme === 'dark');
+                const baseStyle = isWindowDark ? 'glass-dark text-white' : 'glass bg-white/95 text-gray-800';
 
-                // Responsive handling: if screen is too small, make window full width/height
+                win.className = `absolute rounded-2xl shadow-2xl flex flex-col overflow-hidden window-open pointer-events-auto border transition-colors ${baseStyle}`;
+
                 const isMobile = window.innerWidth < 640;
                 if (isMobile) {
                     win.style.width = '100%';
-                    win.style.height = 'calc(100% - 32px - 60px)'; // Subtract menu bar and dock approx
+                    win.style.height = 'calc(100% - 32px - 60px)';
                     win.style.left = '0px';
                     win.style.top = '32px';
                 } else {
@@ -389,25 +714,27 @@
                 win.style.zIndex = this.zIndexCounter;
 
                 // Window Header
-                const headerStyle = app.isDark ? 'border-b border-gray-700 bg-black/40 text-gray-300' : 'border-b border-gray-200 bg-white/50 text-gray-700';
-                const header = document.createElement('div');
-                header.className = `h-10 flex items-center justify-between px-3 select-none cursor-move ${headerStyle}`;
+                const headerStyle = isWindowDark
+                    ? 'border-b border-gray-800 bg-zinc-950/70 text-gray-300'
+                    : 'border-b border-gray-200 bg-white/60 text-gray-700';
 
-                // Header Controls (Traffic Lights)
+                const header = document.createElement('div');
+                header.className = `h-10 flex items-center justify-between px-3 select-none cursor-move window-header-bar ${headerStyle}`;
+
+                // Header Controls (macOS Traffic Lights)
                 const controls = document.createElement('div');
-                controls.className = 'flex space-x-2 w-16';
+                controls.className = 'flex items-center space-x-2 w-16';
                 controls.innerHTML = `
-                    <div class="w-3 h-3 rounded-full bg-red-500 cursor-pointer hover:bg-red-600 shadow-sm" onclick="os.closeApp('${app.id}')"></div>
-                    <div class="w-3 h-3 rounded-full bg-yellow-400 cursor-pointer hover:bg-yellow-500 shadow-sm" onclick="os.minimizeApp('${app.id}')"></div>
-                    <div class="w-3 h-3 rounded-full bg-green-500 cursor-pointer hover:bg-green-600 shadow-sm"></div>
+                    <div class="w-3 h-3 rounded-full bg-red-500 cursor-pointer hover:bg-red-600 shadow-sm flex items-center justify-center text-[8px] text-red-900 group" onclick="os.closeApp('${app.id}')"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-400 cursor-pointer hover:bg-yellow-500 shadow-sm flex items-center justify-center text-[8px] text-yellow-900 group" onclick="os.minimizeApp('${app.id}')"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500 cursor-pointer hover:bg-green-600 shadow-sm flex items-center justify-center text-[8px] text-green-900 group" onclick="os.toggleMaximize('${app.id}')"></div>
                 `;
 
                 // Header Title
                 const title = document.createElement('div');
-                title.className = 'font-semibold text-sm flex-grow text-center flex items-center justify-center truncate px-2';
-                title.innerHTML = `<i class="ph ${app.icon} mr-2"></i> ${app.title}`;
+                title.className = 'font-semibold text-xs flex-grow text-center flex items-center justify-center truncate px-2';
+                title.innerHTML = `<i class="ph ${app.icon} mr-1.5 text-sm"></i> ${app.title}`;
 
-                // Empty div to balance the flex layout
                 const spacer = document.createElement('div');
                 spacer.className = 'w-16';
 
@@ -419,9 +746,7 @@
                 const body = document.createElement('div');
                 body.className = 'flex-grow overflow-y-auto os-scrollbar relative';
 
-                // Inject custom content
-                let contentHTML = app.content;
-                // Special handling for terminal to inject dynamic date
+                let contentHTML = app.getContent ? app.getContent() : app.content;
                 if (app.id === 'terminal') {
                     const dateStr = new Date().toDateString();
                     contentHTML = contentHTML.replace('<span id="term-date"></span>', dateStr);
@@ -432,10 +757,8 @@
                 win.appendChild(body);
                 container.appendChild(win);
 
-                // Add Dragging Logic
                 this.makeDraggable(win, header, app.id);
 
-                // Bring to front on click anywhere on window
                 win.addEventListener('mousedown', () => this.bringToFront(app.id));
                 win.addEventListener('touchstart', () => this.bringToFront(app.id), { passive: true });
             },
@@ -445,7 +768,6 @@
 
                 const dragMouseDown = (e) => {
                     e = e || window.event;
-                    // Don't drag if clicking buttons
                     if (e.target.tagName.toLowerCase() === 'div' && e.target.classList.contains('rounded-full')) return;
 
                     e.preventDefault();
@@ -478,18 +800,15 @@
                         clientY = e.clientY;
                     }
 
-                    // Calculate new cursor position
                     pos1 = pos3 - clientX;
                     pos2 = pos4 - clientY;
                     pos3 = clientX;
                     pos4 = clientY;
 
-                    // Set the element's new position, bounding within screen
                     let newTop = winEl.offsetTop - pos2;
                     let newLeft = winEl.offsetLeft - pos1;
 
-                    // Basic boundary checks
-                    if (newTop < 32) newTop = 32; // Menu bar height
+                    if (newTop < 32) newTop = 32;
                     if (newTop > window.innerHeight - 50) newTop = window.innerHeight - 50;
 
                     winEl.style.top = newTop + "px";
@@ -497,7 +816,6 @@
                 };
 
                 const closeDragElement = () => {
-                    // Stop moving when mouse button is released
                     document.onmouseup = null;
                     document.onmousemove = null;
                     document.ontouchend = null;
@@ -510,10 +828,9 @@
 
             renderDock: function () {
                 const dock = document.getElementById('dock-container');
-                dock.innerHTML = ''; // Clear current
+                dock.innerHTML = '';
 
-                // Static list of dock apps
-                const dockApps = ['about', 'projects', 'terminal'];
+                const dockApps = ['about', 'projects', 'terminal', 'musics', 'settings'];
 
                 dockApps.forEach(appId => {
                     const app = this.apps[appId];
@@ -523,21 +840,17 @@
                     item.className = 'relative group cursor-pointer';
                     item.onclick = () => this.openApp(appId);
 
-                    // Tooltip
                     const tooltip = document.createElement('div');
-                    tooltip.className = 'absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap';
-                    tooltip.innerText = app.title.split(' - ')[1] || app.title; // Get short name
+                    tooltip.className = 'absolute -top-10 left-1/2 transform -translate-x-1/2 bg-gray-900/90 text-white text-xs px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg border border-white/10 font-medium z-50';
+                    tooltip.innerText = app.title.split(' - ')[0] || app.title;
 
-                    // Icon Container
                     const iconContainer = document.createElement('div');
-                    // Add a slight bounce effect on click or if active
-                    const activeClass = isOpen ? 'scale-110 shadow-md' : 'hover:scale-110 hover:-translate-y-2';
-                    iconContainer.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-white transition-all duration-200 ${app.color} ${activeClass}`;
+                    const activeClass = isOpen ? 'scale-110 shadow-lg' : 'hover:scale-110 hover:-translate-y-2';
+                    iconContainer.className = `w-12 h-12 rounded-2xl flex items-center justify-center text-white transition-all duration-200 shadow-md ${app.color} ${activeClass}`;
                     iconContainer.innerHTML = `<i class="ph ${app.icon} text-2xl"></i>`;
 
-                    // Active Indicator Dot
                     const indicator = document.createElement('div');
-                    indicator.className = `w-1 h-1 rounded-full bg-gray-800 absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 transition-opacity ${isOpen ? 'opacity-100' : 'opacity-0'}`;
+                    indicator.className = `w-1.5 h-1.5 rounded-full bg-gray-800 dark:bg-white absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 transition-opacity ${isOpen ? 'opacity-100' : 'opacity-0'}`;
                     indicator.id = `dock-indicator-${appId}`;
 
                     item.appendChild(tooltip);
@@ -548,11 +861,10 @@
             },
 
             updateDockIndicator: function () {
-                // If we need to update indicators without full re-render
                 Object.keys(this.apps).forEach(appId => {
                     const indicator = document.getElementById(`dock-indicator-${appId}`);
                     if (indicator) {
-                        if (this.openWindows[appId]) {
+                        if (this.openWindows[appId] && !this.openWindows[appId].minimized) {
                             indicator.classList.remove('opacity-0');
                             indicator.classList.add('opacity-100');
                         } else {
@@ -568,13 +880,672 @@
                 let hours = now.getHours();
                 const ampm = hours >= 12 ? 'PM' : 'AM';
                 hours = hours % 12;
-                hours = hours ? hours : 12; // the hour '0' should be '12'
+                hours = hours ? hours : 12;
                 let minutes = now.getMinutes();
                 minutes = minutes < 10 ? '0' + minutes : minutes;
 
-                const dayStr = now.toLocaleDateString('en-US', { weekday: 'short' });
+                const dayStr = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
                 const timeStr = `${dayStr} ${hours}:${minutes} ${ampm}`;
                 document.getElementById('clock').innerText = timeStr;
+            },
+
+            // ==========================================
+            // --- Settings App Layout & Controller ---
+            // ==========================================
+            getSettingsHTML: function () {
+                return `
+                    <div class="h-full flex flex-col md:flex-row bg-white/60 dark:bg-zinc-950/80 text-gray-800 dark:text-gray-100 select-none">
+                        <!-- Settings Sidebar -->
+                        <div class="w-full md:w-56 border-b md:border-b-0 md:border-r border-gray-200/70 dark:border-white/10 p-3.5 flex md:flex-col space-x-2 md:space-x-0 md:space-y-1.5 bg-gray-50/50 dark:bg-zinc-900/40 shrink-0">
+                            <div class="hidden md:flex items-center space-x-3 px-2 py-2 mb-2 border-b border-gray-200/50 dark:border-white/5 pb-3">
+                                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-slate-700 to-zinc-900 flex items-center justify-center text-white shadow">
+                                    <i class="ph ph-gear-six text-xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-sm leading-tight">Settings</h3>
+                                    <p class="text-[11px] text-gray-500 dark:text-gray-400">QLOS Preferences</p>
+                                </div>
+                            </div>
+                            
+                            <button onclick="os.setSettingsTab('appearance')" id="btn-tab-appearance" class="settings-tab-btn active flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-semibold w-full text-left transition-all bg-blue-500/15 text-blue-600 dark:text-blue-400">
+                                <i class="ph ph-palette text-base"></i>
+                                <span>Appearance & Theme</span>
+                            </button>
+                            
+                            <button onclick="os.setSettingsTab('wallpaper')" id="btn-tab-wallpaper" class="settings-tab-btn flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-semibold w-full text-left transition-all text-gray-600 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/5">
+                                <i class="ph ph-image text-base"></i>
+                                <span>Wallpapers</span>
+                            </button>
+
+                            <button onclick="os.setSettingsTab('system')" id="btn-tab-system" class="settings-tab-btn flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-semibold w-full text-left transition-all text-gray-600 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/5">
+                                <i class="ph ph-info text-base"></i>
+                                <span>System & Info</span>
+                            </button>
+                        </div>
+
+                        <!-- Settings Main View -->
+                        <div class="flex-grow p-6 overflow-y-auto os-scrollbar">
+                            <!-- Tab: Appearance & Theme -->
+                            <div id="settings-view-appearance" class="space-y-6">
+                                <div>
+                                    <h2 class="text-lg font-bold text-gray-900 dark:text-white">Appearance</h2>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Switch between Light and Dark OS modes.</p>
+                                </div>
+
+                                <!-- Theme Selector Cards -->
+                                <div class="grid grid-cols-2 gap-4 max-w-md">
+                                    <!-- Light Theme Card -->
+                                    <div onclick="os.setTheme('light')" id="theme-selector-light" class="theme-card cursor-pointer border-2 rounded-2xl p-3 flex flex-col items-center transition-all bg-white dark:bg-zinc-900 hover:shadow-lg">
+                                        <div class="w-full h-24 rounded-xl bg-gradient-to-b from-sky-100 to-slate-100 border border-slate-200 flex flex-col p-2 mb-2.5 shadow-inner">
+                                            <div class="h-3 w-full bg-white rounded-md flex items-center px-1.5 space-x-1 shadow-sm mb-1.5">
+                                                <div class="w-1.5 h-1.5 rounded-full bg-red-400"></div>
+                                                <div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div>
+                                                <div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+                                            </div>
+                                            <div class="flex-grow bg-white/90 rounded-lg p-2 flex flex-col justify-center items-center shadow-xs">
+                                                <span class="text-[11px] font-semibold text-gray-700">Light Mode</span>
+                                                <span class="text-[9px] text-gray-400">Airy & Crisp</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <i class="ph ph-sun text-amber-500 text-base"></i>
+                                            <span class="text-xs font-semibold text-gray-800 dark:text-gray-200">Light</span>
+                                            <span id="theme-check-light" class="hidden text-blue-500 font-bold ml-1"><i class="ph ph-check-circle-fill"></i></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dark Theme Card -->
+                                    <div onclick="os.setTheme('dark')" id="theme-selector-dark" class="theme-card cursor-pointer border-2 rounded-2xl p-3 flex flex-col items-center transition-all bg-zinc-900 hover:shadow-lg">
+                                        <div class="w-full h-24 rounded-xl bg-gradient-to-b from-zinc-900 to-black border border-zinc-700 flex flex-col p-2 mb-2.5 shadow-inner">
+                                            <div class="h-3 w-full bg-zinc-800 rounded-md flex items-center px-1.5 space-x-1 shadow-sm mb-1.5">
+                                                <div class="w-1.5 h-1.5 rounded-full bg-red-400"></div>
+                                                <div class="w-1.5 h-1.5 rounded-full bg-yellow-400"></div>
+                                                <div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
+                                            </div>
+                                            <div class="flex-grow bg-zinc-900/90 rounded-lg p-2 flex flex-col justify-center items-center shadow-xs">
+                                                <span class="text-[11px] font-semibold text-zinc-200">Dark Mode</span>
+                                                <span class="text-[9px] text-zinc-400">Sleek & Deep</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center space-x-2 text-white">
+                                            <i class="ph ph-moon text-indigo-400 text-base"></i>
+                                            <span class="text-xs font-semibold">Dark</span>
+                                            <span id="theme-check-dark" class="hidden text-blue-400 font-bold ml-1"><i class="ph ph-check-circle-fill"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="pt-4 border-t border-gray-200/60 dark:border-white/10">
+                                    <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-2.5">System Status</h3>
+                                    <div class="text-xs space-y-1.5 text-gray-600 dark:text-gray-300">
+                                        <p>• Window translucency: <strong>Active (Glassmorphism)</strong></p>
+                                        <p>• Animations: <strong>Fluid Cubic-Bezier</strong></p>
+                                        <p>• Preferences saved to: <strong>Local Storage</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab: Wallpapers -->
+                            <div id="settings-view-wallpaper" class="hidden space-y-5">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h2 class="text-lg font-bold text-gray-900 dark:text-white">Wallpapers</h2>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Choose from <code class="text-blue-500 dark:text-blue-400 font-mono">assets/images/wallpapers</code></p>
+                                    </div>
+                                    <button onclick="os.resetWallpaper()" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-gray-200 dark:bg-zinc-800 hover:bg-gray-300 dark:hover:bg-zinc-700 transition">Reset Default</button>
+                                </div>
+
+                                <!-- Wallpapers Grid -->
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5" id="settings-wallpapers-container">
+                                    ${os.wallpapers.map(wp => `
+                                        <div onclick="os.setWallpaper('${wp.file}')" class="wallpaper-thumb-card group relative cursor-pointer rounded-xl overflow-hidden border-2 transition-all duration-200 hover:scale-[1.02] shadow-sm ${os.wallpaper === wp.file ? 'border-blue-500 ring-2 ring-blue-500/50' : 'border-transparent hover:border-gray-300 dark:hover:border-zinc-700'}">
+                                            <div class="h-28 w-full bg-zinc-800 relative">
+                                                <img src="${wp.file}" alt="${wp.title}" class="w-full h-full object-cover">
+                                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                                                ${os.wallpaper === wp.file ? `
+                                                    <div class="absolute top-2 right-2 bg-blue-600 text-white rounded-full p-1 shadow-md">
+                                                        <i class="ph ph-check text-xs"></i>
+                                                    </div>
+                                                ` : ''}
+                                                <div class="absolute bottom-2 left-2.5 right-2.5">
+                                                    <p class="text-xs font-bold text-white truncate drop-shadow">${wp.title}</p>
+                                                    <span class="text-[10px] text-zinc-300">${wp.category}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <!-- Custom Image URL -->
+                                <div class="pt-4 border-t border-gray-200/60 dark:border-white/10">
+                                    <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Apply Custom Wallpaper Image URL</label>
+                                    <div class="flex space-x-2">
+                                        <input type="text" id="custom-wallpaper-input" placeholder="https://images.unsplash.com/..." class="flex-grow px-3 py-2 text-xs rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-gray-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <button onclick="os.setCustomWallpaper()" class="px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow transition">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab: System & Info -->
+                            <div id="settings-view-system" class="hidden space-y-5">
+                                <div>
+                                    <h2 class="text-lg font-bold text-gray-900 dark:text-white">System Information</h2>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Software architecture and active assets</p>
+                                </div>
+
+                                <div class="bg-gray-50 dark:bg-zinc-900/60 border border-gray-200 dark:border-zinc-800 rounded-xl p-4 text-xs space-y-2.5">
+                                    <div class="flex justify-between py-1 border-b border-gray-200/60 dark:border-zinc-800">
+                                        <span class="text-gray-500 dark:text-gray-400">Operating System:</span>
+                                        <span class="font-semibold text-gray-800 dark:text-gray-200">QLOS v1.2.0</span>
+                                    </div>
+                                    <div class="flex justify-between py-1 border-b border-gray-200/60 dark:border-zinc-800">
+                                        <span class="text-gray-500 dark:text-gray-400">Developer & Creator:</span>
+                                        <span class="font-semibold text-gray-800 dark:text-gray-200">Haqim Haslee</span>
+                                    </div>
+                                    <div class="flex justify-between py-1 border-b border-gray-200/60 dark:border-zinc-800">
+                                        <span class="text-gray-500 dark:text-gray-400">Music Library:</span>
+                                        <span class="font-semibold text-rose-500 font-mono">assets/musics & assets/js/musicdata.js</span>
+                                    </div>
+                                    <div class="flex justify-between py-1 border-b border-gray-200/60 dark:border-zinc-800">
+                                        <span class="text-gray-500 dark:text-gray-400">Wallpapers Directory:</span>
+                                        <span class="font-semibold text-blue-500 font-mono">assets/images/wallpapers</span>
+                                    </div>
+                                    <div class="flex justify-between py-1">
+                                        <span class="text-gray-500 dark:text-gray-400">Screen Resolution:</span>
+                                        <span class="font-semibold text-gray-800 dark:text-gray-200">${window.innerWidth} × ${window.innerHeight} px</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            setSettingsTab: function (tab) {
+                this.activeSettingsTab = tab;
+                const tabs = ['appearance', 'wallpaper', 'system'];
+                tabs.forEach(t => {
+                    const btn = document.getElementById(`btn-tab-${t}`);
+                    const view = document.getElementById(`settings-view-${t}`);
+                    if (btn && view) {
+                        if (t === tab) {
+                            btn.className = 'settings-tab-btn active flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-semibold w-full text-left transition-all bg-blue-500/15 text-blue-600 dark:text-blue-400';
+                            view.classList.remove('hidden');
+                        } else {
+                            btn.className = 'settings-tab-btn flex items-center space-x-2.5 px-3 py-2 rounded-xl text-xs font-semibold w-full text-left transition-all text-gray-600 dark:text-gray-400 hover:bg-black/5 dark:hover:bg-white/5';
+                            view.classList.add('hidden');
+                        }
+                    }
+                });
+            },
+
+            syncSettingsUI: function () {
+                // Update theme card highlights
+                const lightCard = document.getElementById('theme-selector-light');
+                const darkCard = document.getElementById('theme-selector-dark');
+                const checkLight = document.getElementById('theme-check-light');
+                const checkDark = document.getElementById('theme-check-dark');
+
+                if (lightCard && darkCard) {
+                    if (this.theme === 'light') {
+                        lightCard.className = 'theme-card cursor-pointer border-2 border-blue-500 ring-2 ring-blue-500/30 rounded-2xl p-3 flex flex-col items-center transition-all bg-white shadow-md';
+                        darkCard.className = 'theme-card cursor-pointer border-2 border-zinc-700/60 rounded-2xl p-3 flex flex-col items-center transition-all bg-zinc-900 hover:shadow-lg';
+                        if (checkLight) checkLight.classList.remove('hidden');
+                        if (checkDark) checkDark.classList.add('hidden');
+                    } else {
+                        darkCard.className = 'theme-card cursor-pointer border-2 border-blue-500 ring-2 ring-blue-500/30 rounded-2xl p-3 flex flex-col items-center transition-all bg-zinc-900 shadow-md';
+                        lightCard.className = 'theme-card cursor-pointer border-2 border-gray-200 dark:border-zinc-700 rounded-2xl p-3 flex flex-col items-center transition-all bg-white dark:bg-zinc-900 hover:shadow-lg';
+                        if (checkLight) checkLight.classList.add('hidden');
+                        if (checkDark) checkDark.classList.remove('hidden');
+                    }
+                }
+
+                // Update wallpapers container if rendered
+                const wpContainer = document.getElementById('settings-wallpapers-container');
+                if (wpContainer) {
+                    wpContainer.innerHTML = this.wallpapers.map(wp => `
+                        <div onclick="os.setWallpaper('${wp.file}')" class="wallpaper-thumb-card group relative cursor-pointer rounded-xl overflow-hidden border-2 transition-all duration-200 hover:scale-[1.02] shadow-sm ${this.wallpaper === wp.file ? 'border-blue-500 ring-2 ring-blue-500/50' : 'border-transparent hover:border-gray-300 dark:hover:border-zinc-700'}">
+                            <div class="h-28 w-full bg-zinc-800 relative">
+                                <img src="${wp.file}" alt="${wp.title}" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+                                ${this.wallpaper === wp.file ? `
+                                    <div class="absolute top-2 right-2 bg-blue-600 text-white rounded-full p-1 shadow-md">
+                                        <i class="ph ph-check text-xs"></i>
+                                    </div>
+                                ` : ''}
+                                <div class="absolute bottom-2 left-2.5 right-2.5">
+                                    <p class="text-xs font-bold text-white truncate drop-shadow">${wp.title}</p>
+                                    <span class="text-[10px] text-zinc-300">${wp.category}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            },
+
+            // ==========================================
+            // --- Music Player Subsystem & Views ---
+            // ==========================================
+            getMusicsHTML: function () {
+                const tracks = (window.musicData && window.musicData.length > 0) ? window.musicData : [];
+                const currentTrack = tracks[this.musicPlayer.currentTrackIndex] || {
+                    title: 'No Track Selected',
+                    artist: 'Unknown Artist',
+                    album: 'QLOS Library',
+                    cover: 'assets/images/me.png',
+                    duration: '0:00'
+                };
+
+                return `
+                    <div class="h-full flex flex-col bg-zinc-950 text-white select-none">
+                        <!-- Top Header Strip -->
+                        <div class="flex items-center justify-between px-4 py-2.5 border-b border-zinc-800/80 bg-zinc-900/70 shrink-0">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="w-6 h-6 rounded-lg bg-gradient-to-tr from-rose-500 to-pink-500 flex items-center justify-center text-white shadow-xs">
+                                    <i class="ph ph-music-notes text-xs"></i>
+                                </div>
+                                <span class="font-bold text-xs tracking-wide">QLOS Music</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400 font-semibold border border-rose-500/20">Library</span>
+                            </div>
+                            <div class="flex items-center space-x-2 text-[11px] text-zinc-400">
+                                <span>${tracks.length} Tracks in assets/musics</span>
+                            </div>
+                        </div>
+
+                        <!-- Music Player Main Body: Split into Player and Tracklist -->
+                        <div class="flex-grow flex flex-col md:flex-row overflow-hidden">
+                            <!-- Left: Player Column (Album Art, EQ Visualizer, Controls) -->
+                            <div class="w-full md:w-5/12 p-5 flex flex-col items-center justify-between border-b md:border-b-0 md:border-r border-zinc-800/80 bg-gradient-to-b from-zinc-900/90 via-zinc-900/40 to-zinc-950 shrink-0">
+                                <!-- Album Cover Art -->
+                                <div class="relative group my-auto flex flex-col items-center">
+                                    <div id="music-album-container" class="relative w-40 h-40 sm:w-44 sm:h-44 rounded-2xl overflow-hidden shadow-2xl border border-white/10 transition-all duration-300">
+                                        <img id="music-cover-img" src="${currentTrack.cover}" alt="Album Art" class="w-full h-full object-cover">
+                                        <div class="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-white/10 pointer-events-none"></div>
+                                    </div>
+
+                                    <!-- Equalizer Visualizer Bars -->
+                                    <div id="music-visualizer" class="flex items-end justify-center space-x-1.5 h-6 mt-4">
+                                        <span class="eq-bar w-1 bg-rose-500 rounded-full h-2"></span>
+                                        <span class="eq-bar w-1 bg-pink-500 rounded-full h-4"></span>
+                                        <span class="eq-bar w-1 bg-rose-400 rounded-full h-5"></span>
+                                        <span class="eq-bar w-1 bg-rose-500 rounded-full h-3"></span>
+                                        <span class="eq-bar w-1 bg-pink-400 rounded-full h-6"></span>
+                                        <span class="eq-bar w-1 bg-rose-500 rounded-full h-2"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Track Details & Playback Controls -->
+                                <div class="w-full mt-2">
+                                    <div class="text-center mb-3">
+                                        <h3 id="music-track-title" class="font-bold text-sm text-white truncate max-w-xs mx-auto drop-shadow">${currentTrack.title}</h3>
+                                        <p id="music-track-artist" class="text-xs text-zinc-400 truncate max-w-xs mx-auto mt-0.5">${currentTrack.artist} • ${currentTrack.album}</p>
+                                    </div>
+
+                                    <!-- Scrub / Timeline Bar -->
+                                    <div class="w-full space-y-1 mb-3">
+                                        <div class="flex items-center space-x-2">
+                                            <span id="music-time-current" class="text-[10px] font-mono text-zinc-400 w-9 text-right">0:00</span>
+                                            <div class="relative flex-grow flex items-center">
+                                                <input type="range" id="music-scrub-bar" min="0" max="100" value="0" class="w-full h-1.5 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-rose-500">
+                                            </div>
+                                            <span id="music-time-total" class="text-[10px] font-mono text-zinc-400 w-9">${currentTrack.duration}</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Action Buttons -->
+                                    <div class="flex items-center justify-center space-x-4 mb-3">
+                                        <button onclick="os.musicPlayer.toggleShuffle()" id="music-btn-shuffle" class="text-zinc-400 hover:text-white transition p-1.5" title="Shuffle">
+                                            <i class="ph ph-shuffle text-lg"></i>
+                                        </button>
+                                        <button onclick="os.musicPlayer.prevTrack()" class="text-zinc-300 hover:text-white hover:scale-110 active:scale-95 transition p-1.5" title="Previous Track">
+                                            <i class="ph ph-skip-back-fill text-xl"></i>
+                                        </button>
+                                        <button onclick="os.musicPlayer.togglePlay()" id="music-btn-play" class="w-11 h-11 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white shadow-lg shadow-rose-500/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-all" title="Play/Pause">
+                                            <i class="ph ph-play-fill text-xl ml-0.5" id="music-icon-play"></i>
+                                        </button>
+                                        <button onclick="os.musicPlayer.nextTrack()" class="text-zinc-300 hover:text-white hover:scale-110 active:scale-95 transition p-1.5" title="Next Track">
+                                            <i class="ph ph-skip-forward-fill text-xl"></i>
+                                        </button>
+                                        <button onclick="os.musicPlayer.toggleRepeat()" id="music-btn-repeat" class="text-zinc-400 hover:text-white transition p-1.5" title="Repeat">
+                                            <i class="ph ph-repeat text-lg"></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Volume Control -->
+                                    <div class="flex items-center justify-center space-x-2 px-4">
+                                        <button onclick="os.musicPlayer.toggleMute()" id="music-btn-mute" class="text-zinc-400 hover:text-white transition">
+                                            <i class="ph ph-speaker-high text-sm"></i>
+                                        </button>
+                                        <input type="range" id="music-volume-slider" min="0" max="1" step="0.01" value="0.8" class="w-24 h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-rose-500">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Playlist Library Table -->
+                            <div class="w-full md:w-7/12 flex flex-col bg-zinc-900/30">
+                                <div class="px-4 py-2 border-b border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400 font-semibold uppercase tracking-wider bg-zinc-950/40 shrink-0">
+                                    <span>Title & Artist</span>
+                                    <span>Duration</span>
+                                </div>
+
+                                <div class="flex-grow overflow-y-auto os-scrollbar p-2 space-y-1" id="music-tracklist-container">
+                                    ${tracks.map((t, idx) => `
+                                        <div onclick="os.musicPlayer.playTrack(${idx})" class="track-row group flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all ${idx === os.musicPlayer.currentTrackIndex ? 'bg-rose-500/15 border border-rose-500/30 text-rose-300' : 'hover:bg-white/5 text-zinc-300'}">
+                                            <div class="flex items-center space-x-3 overflow-hidden">
+                                                <div class="relative w-9 h-9 rounded-lg overflow-hidden shrink-0 shadow-sm">
+                                                    <img src="${t.cover}" alt="cover" class="w-full h-full object-cover">
+                                                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                                        <i class="ph ph-play-fill text-white text-xs"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="overflow-hidden">
+                                                    <p class="text-xs font-semibold truncate ${idx === os.musicPlayer.currentTrackIndex ? 'text-white' : 'text-zinc-200'}">${t.title}</p>
+                                                    <p class="text-[10px] text-zinc-400 truncate">${t.artist} • <span class="text-zinc-500">${t.album}</span></p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center space-x-3 shrink-0">
+                                                ${idx === os.musicPlayer.currentTrackIndex && os.musicPlayer.isPlaying ? `
+                                                    <span class="flex items-center space-x-0.5 text-rose-500 text-[10px]">
+                                                        <span class="w-1 h-3 bg-rose-500 rounded-full animate-bounce"></span>
+                                                        <span class="w-1 h-2 bg-rose-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                                                    </span>
+                                                ` : ''}
+                                                <span class="text-[11px] font-mono text-zinc-400">${t.duration}</span>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <div class="px-3 py-2 border-t border-zinc-800/80 bg-zinc-950/80 text-[11px] text-zinc-400 flex items-center justify-between shrink-0">
+                                    <span class="flex items-center space-x-1.5">
+                                        <i class="ph ph-music-notes-simple text-rose-400"></i>
+                                        <span>Data: <code class="text-zinc-300">assets/js/musicdata.js</code></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            },
+
+            musicPlayer: {
+                audio: null,
+                currentTrackIndex: 0,
+                isPlaying: false,
+                isShuffle: false,
+                isRepeat: false,
+                volume: 0.8,
+                isMuted: false,
+
+                init: function () {
+                    this.audio = new Audio();
+                    this.audio.volume = this.volume;
+
+                    const tracks = window.musicData || [];
+                    if (tracks.length > 0) {
+                        this.audio.src = tracks[0].file;
+                    }
+
+                    // Attach Audio Event Listeners
+                    this.audio.addEventListener('timeupdate', () => this.onTimeUpdate());
+                    this.audio.addEventListener('ended', () => this.onTrackEnded());
+                    this.audio.addEventListener('play', () => {
+                        this.isPlaying = true;
+                        this.updatePlayerUI();
+                    });
+                    this.audio.addEventListener('pause', () => {
+                        this.isPlaying = false;
+                        this.updatePlayerUI();
+                    });
+                },
+
+                bindUI: function () {
+                    const scrubBar = document.getElementById('music-scrub-bar');
+                    if (scrubBar) {
+                        scrubBar.oninput = (e) => {
+                            if (this.audio && this.audio.duration) {
+                                const newTime = (e.target.value / 100) * this.audio.duration;
+                                this.audio.currentTime = newTime;
+                            }
+                        };
+                    }
+
+                    const volSlider = document.getElementById('music-volume-slider');
+                    if (volSlider) {
+                        volSlider.value = this.isMuted ? 0 : this.volume;
+                        volSlider.oninput = (e) => {
+                            this.setVolume(parseFloat(e.target.value));
+                        };
+                    }
+
+                    this.updatePlayerUI();
+                },
+
+                playTrack: function (index) {
+                    const tracks = window.musicData || [];
+                    if (index < 0 || index >= tracks.length) return;
+
+                    this.currentTrackIndex = index;
+                    this.audio.src = tracks[index].file;
+                    this.audio.play().then(() => {
+                        this.isPlaying = true;
+                        this.updatePlayerUI();
+                    }).catch(err => {
+                        console.warn("Audio playback error:", err);
+                    });
+                },
+
+                togglePlay: function () {
+                    if (!this.audio) return;
+                    if (this.isPlaying) {
+                        this.audio.pause();
+                    } else {
+                        this.audio.play().then(() => {
+                            this.isPlaying = true;
+                            this.updatePlayerUI();
+                        }).catch(err => {
+                            console.warn("Audio playback error:", err);
+                        });
+                    }
+                },
+
+                prevTrack: function () {
+                    const tracks = window.musicData || [];
+                    if (tracks.length === 0) return;
+
+                    if (this.audio.currentTime > 3) {
+                        this.audio.currentTime = 0;
+                        return;
+                    }
+
+                    let nextIdx = this.currentTrackIndex - 1;
+                    if (nextIdx < 0) nextIdx = tracks.length - 1;
+                    this.playTrack(nextIdx);
+                },
+
+                nextTrack: function () {
+                    const tracks = window.musicData || [];
+                    if (tracks.length === 0) return;
+
+                    let nextIdx;
+                    if (this.isShuffle) {
+                        nextIdx = Math.floor(Math.random() * tracks.length);
+                        if (nextIdx === this.currentTrackIndex && tracks.length > 1) {
+                            nextIdx = (nextIdx + 1) % tracks.length;
+                        }
+                    } else {
+                        nextIdx = (this.currentTrackIndex + 1) % tracks.length;
+                    }
+                    this.playTrack(nextIdx);
+                },
+
+                toggleShuffle: function () {
+                    this.isShuffle = !this.isShuffle;
+                    const btn = document.getElementById('music-btn-shuffle');
+                    if (btn) {
+                        btn.className = this.isShuffle
+                            ? 'text-rose-500 transition p-1.5 font-bold'
+                            : 'text-zinc-400 hover:text-white transition p-1.5';
+                    }
+                },
+
+                toggleRepeat: function () {
+                    this.isRepeat = !this.isRepeat;
+                    const btn = document.getElementById('music-btn-repeat');
+                    if (btn) {
+                        btn.className = this.isRepeat
+                            ? 'text-rose-500 transition p-1.5 font-bold'
+                            : 'text-zinc-400 hover:text-white transition p-1.5';
+                    }
+                },
+
+                setVolume: function (val) {
+                    this.volume = val;
+                    this.isMuted = (val === 0);
+                    if (this.audio) this.audio.volume = val;
+                    this.updateVolumeIcon();
+                },
+
+                toggleMute: function () {
+                    this.isMuted = !this.isMuted;
+                    if (this.audio) {
+                        this.audio.volume = this.isMuted ? 0 : this.volume;
+                    }
+                    const volSlider = document.getElementById('music-volume-slider');
+                    if (volSlider) {
+                        volSlider.value = this.isMuted ? 0 : this.volume;
+                    }
+                    this.updateVolumeIcon();
+                },
+
+                updateVolumeIcon: function () {
+                    const btn = document.getElementById('music-btn-mute');
+                    if (!btn) return;
+                    if (this.isMuted || this.volume === 0) {
+                        btn.innerHTML = '<i class="ph ph-speaker-slash text-sm text-rose-400"></i>';
+                    } else if (this.volume < 0.4) {
+                        btn.innerHTML = '<i class="ph ph-speaker-low text-sm text-zinc-300"></i>';
+                    } else {
+                        btn.innerHTML = '<i class="ph ph-speaker-high text-sm text-zinc-300"></i>';
+                    }
+                },
+
+                onTimeUpdate: function () {
+                    if (!this.audio) return;
+                    const cur = this.audio.currentTime || 0;
+                    const dur = this.audio.duration || 0;
+
+                    const curEl = document.getElementById('music-time-current');
+                    const totEl = document.getElementById('music-time-total');
+                    const scrub = document.getElementById('music-scrub-bar');
+
+                    if (curEl) curEl.innerText = this.formatTime(cur);
+                    if (totEl && dur) totEl.innerText = this.formatTime(dur);
+                    if (scrub && dur > 0) {
+                        scrub.value = (cur / dur) * 100;
+                    }
+                },
+
+                onTrackEnded: function () {
+                    if (this.isRepeat) {
+                        this.audio.currentTime = 0;
+                        this.audio.play();
+                    } else {
+                        this.nextTrack();
+                    }
+                },
+
+                updatePlayerUI: function () {
+                    const tracks = window.musicData || [];
+                    const current = tracks[this.currentTrackIndex];
+                    if (!current) return;
+
+                    // Update Title & Artist
+                    const titleEl = document.getElementById('music-track-title');
+                    const artistEl = document.getElementById('music-track-artist');
+                    const coverEl = document.getElementById('music-cover-img');
+                    const playIcon = document.getElementById('music-icon-play');
+                    const visualizer = document.getElementById('music-visualizer');
+                    const albumContainer = document.getElementById('music-album-container');
+
+                    if (titleEl) titleEl.innerText = current.title;
+                    if (artistEl) artistEl.innerText = `${current.artist} • ${current.album}`;
+                    if (coverEl) coverEl.src = current.cover;
+
+                    // Play / Pause Icon
+                    if (playIcon) {
+                        playIcon.className = this.isPlaying ? 'ph ph-pause-fill text-xl' : 'ph ph-play-fill text-xl ml-0.5';
+                    }
+
+                    // Visualizer Animation
+                    if (visualizer) {
+                        if (this.isPlaying) {
+                            visualizer.classList.add('eq-animating');
+                        } else {
+                            visualizer.classList.remove('eq-animating');
+                        }
+                    }
+
+                    // Album Glow
+                    if (albumContainer) {
+                        if (this.isPlaying) {
+                            albumContainer.classList.add('ring-4', 'ring-rose-500/30', 'scale-[1.03]');
+                        } else {
+                            albumContainer.classList.remove('ring-4', 'ring-rose-500/30', 'scale-[1.03]');
+                        }
+                    }
+
+                    // Top Bar Pill
+                    const topbarPill = document.getElementById('topbar-music-pill');
+                    const topbarTitle = document.getElementById('topbar-music-title');
+                    if (topbarPill && topbarTitle) {
+                        if (this.isPlaying) {
+                            topbarPill.classList.remove('hidden');
+                            topbarPill.classList.add('flex');
+                            topbarTitle.innerText = current.title;
+                        } else {
+                            topbarPill.classList.add('hidden');
+                            topbarPill.classList.remove('flex');
+                        }
+                    }
+
+                    // Re-sync tracklist active item
+                    const playlistContainer = document.getElementById('music-tracklist-container');
+                    if (playlistContainer) {
+                        playlistContainer.innerHTML = tracks.map((t, idx) => `
+                            <div onclick="os.musicPlayer.playTrack(${idx})" class="track-row group flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all ${idx === this.currentTrackIndex ? 'bg-rose-500/15 border border-rose-500/30 text-rose-300' : 'hover:bg-white/5 text-zinc-300'}">
+                                <div class="flex items-center space-x-3 overflow-hidden">
+                                    <div class="relative w-9 h-9 rounded-lg overflow-hidden shrink-0 shadow-sm">
+                                        <img src="${t.cover}" alt="cover" class="w-full h-full object-cover">
+                                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <i class="ph ph-play-fill text-white text-xs"></i>
+                                        </div>
+                                    </div>
+                                    <div class="overflow-hidden">
+                                        <p class="text-xs font-semibold truncate ${idx === this.currentTrackIndex ? 'text-white' : 'text-zinc-200'}">${t.title}</p>
+                                        <p class="text-[10px] text-zinc-400 truncate">${t.artist} • <span class="text-zinc-500">${t.album}</span></p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 shrink-0">
+                                    ${idx === this.currentTrackIndex && this.isPlaying ? `
+                                        <span class="flex items-center space-x-0.5 text-rose-500 text-[10px]">
+                                            <span class="w-1 h-3 bg-rose-500 rounded-full animate-bounce"></span>
+                                            <span class="w-1 h-2 bg-rose-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                                        </span>
+                                    ` : ''}
+                                    <span class="text-[11px] font-mono text-zinc-400">${t.duration}</span>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                },
+
+                formatTime: function (secs) {
+                    if (isNaN(secs)) return "0:00";
+                    const m = Math.floor(secs / 60);
+                    const s = Math.floor(secs % 60);
+                    return `${m}:${s < 10 ? '0' : ''}${s}`;
+                }
             }
         };
 
@@ -582,10 +1553,10 @@
         window.onload = () => {
             os.init();
 
-            // Optional: Auto-open an app on start to show user what to do
+            // Auto-open an app to welcome the user
             setTimeout(() => {
                 os.openApp('about');
-            }, 500);
+            }, 400);
         };
     </script>
 </body>
